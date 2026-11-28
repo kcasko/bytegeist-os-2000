@@ -84,6 +84,38 @@ No Porkbun DNS records were changed.
 - The browser suite runs locally and in GitHub Actions, not in Woodpecker, to
   keep the production build image small.
 
-## Verification log
+## Verification log (2026-11-28)
 
-Filled in during the 2026-11-28 migration; see the bottom of this file.
+Baseline before any change (competition commit `4ce0aba`, local):
+unit 37/37 passed; browser 163 passed, 2 skipped.
+
+Production commit `9801305`:
+
+| Check | Where | Result |
+|---|---|---|
+| `npm run check` (oxlint, tsc, vitest, build) | local Windows | pass, 41/41 unit tests |
+| Browser suite, Chromium/Firefox/WebKit | local production preview | 176 passed, 4 skipped |
+| Browser suite + `npm run check` | GitHub Actions (Linux) run 46116192750 | 41/41 unit; 176 passed, 4 skipped |
+| Woodpecker build step, run verbatim in `node:22-bookworm` | production host | pass; 97 files assembled, no collisions |
+| Browser suite against the assembled package + production nginx config | localhost-only staging container via SSH tunnel | Chromium and Firefox pass; WebKit fails only because the CSP's `upgrade-insecure-requests` rewrites requests to https on a plain-http tunnel (confirmed by request logs) |
+| Browser suite against **https://casko.dev** (live, real CSP) | after deploy | 176 passed, 4 skipped, all three browsers |
+| `npm audit` | local | 0 vulnerabilities |
+
+Skips: 3 Firefox tests (no Playwright mobile emulation) and 1 WebKit keyboard
+test (WebKit leaves links out of the Tab order by default, like Safari).
+
+Deployment: keith-portfolio `8e21a87` failed in the build step without touching
+production (Woodpecker substituted `${#REF}` before the shell ran). Fixed in
+`32458b2` (`$${#REF}`), which deployed successfully. Webroot and nginx backups
+for `32458b2` were verified with SHA-256.
+
+Live checks after deploy: `/`, `/recruiter.html`, the résumé, the certificate,
+all three project pages, `/homelab.html`, both homelab docs, credentials images,
+`/og-image.png`, `/robots.txt` and `/sitemap.xml` return 200; `www.` and
+`http://` return 301 to `https://casko.dev/`; HSTS, CSP, X-Frame-Options and
+Referrer-Policy present. tracker, supportlab, git, ci, bytegeist, bytespace and
+wiki subdomains respond; Proton Mail MX/SPF records unchanged.
+
+Rollback rehearsal: a webroot backup was restored with the runbook commands into
+a scratch directory, compared with `diff -r` (identical), and served by a
+throwaway container with the production nginx config (200s).
