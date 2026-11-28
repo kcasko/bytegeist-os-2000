@@ -1,7 +1,7 @@
 import type { AppId } from '../windows/windowReducer'
 export const apps: { id: AppId; title: string; description: string; icon: 'computer' | 'folder' | 'person' | 'tools' | 'wire' | 'document' | 'award' }[] = [
   { id: 'welcome', title: 'Welcome', description: 'Start here', icon: 'computer' },
-  { id: 'award', title: 'AWS Award', description: '5th place · AWS Student Builder Challenge 2026', icon: 'award' },
+  { id: 'award', title: 'AWS Award', description: 'Winner · AWS Student Builder Challenge 2026', icon: 'award' },
   { id: 'projects', title: 'My Projects', description: 'Things I built. Problems I solved.', icon: 'folder' },
   { id: 'about', title: 'About Keith', description: 'The person behind the keyboard', icon: 'person' },
   { id: 'skills', title: 'Skills · System Properties', description: 'Skills, tools & education', icon: 'tools' },

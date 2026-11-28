@@ -73,6 +73,28 @@ Rollback: revert the `bytegeist.lock` change (or restore a backup); see
 
 No Porkbun DNS records were changed.
 
+## Award verification (2026-11-28)
+
+The official results are on the challenge's Winners tab:
+https://builder.aws.com/build/hackathons/3bff5627-ef21-3bfc-acfc-fce21d39a4f6/aws-student-builder-challenge-build-your-tech-superpower?tab=winners
+
+It lists ByteGeist OS 2000 (@kcasko) as a winner. The rules say "Five winners will be
+selected", every award slot (1 to 5) carries the identical prize, and the page shows no
+ranking. ByteGeist appears in slot 5. The site therefore says "one of five winners from
+1,522 participants" and never "5th place". The certificate says "Hackathon Winner" and is
+unchanged.
+
+## casko.dev DNS validation records (2026-11-28)
+
+| Record | Used by | Keep? |
+|---|---|---|
+| `_fde5328f2ff10f7d9a0f8dc0a0121732.casko.dev` | Amplify-managed certificate of ByteGeist Support Lab (`dgew3vrz26q4r`, us-east-1, `supportlab.casko.dev`) | Yes, required for renewal |
+| `_9bba1f0fb9fc977e593bd90a0103db55.casko.dev` | Amplify-managed certificate of Cloud Study Tracker (`d2kf0c9e1fogq3`, us-west-2, `tracker.casko.dev`) | Yes, required for renewal |
+
+There are no customer-managed ACM certificates in any region, and no CloudFront
+distribution uses a casko.dev alias. The deleted `casko-dev-production` app showed the same
+`_fde5...` record only because Amplify reuses one validation CNAME per domain per region.
+
 ## Known limitations
 
 - Screen-reader behavior is covered by automated axe checks and semantic tests,

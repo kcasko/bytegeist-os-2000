@@ -162,3 +162,4 @@ legend { color: #264c72; }
 @media (max-width: 640px) { .hire-bar { grid-template-columns: 1fr; } .recruiter-link { padding: 2px 6px; font-size: 11px; } }
 .skip-link { position: absolute; left: 8px; top: -60px; z-index: 20000; padding: 8px 12px; background: #fffbe6; color: #101418; font-weight: bold; border: 2px solid #08285d; }
 .skip-link:focus { top: 8px; }
+.award-ribbon-mark { font-size: 8px; letter-spacing: -.2px; line-height: 1; text-align: center; }

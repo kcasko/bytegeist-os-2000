@@ -2,7 +2,7 @@
 
 An original Windows 98/2000-inspired technical portfolio with WebTV Memories, an interactive personal fun fact, plus a fictional file-sharing client and a playable cybersecurity recovery scenario.
 
-**5th place, AWS Student Builder Challenge 2026.** [Winner certificate](https://github.com/kcasko/bytegeist-os-2000/releases/download/v1.0.0-hackathon/AWS-Student-Builder-2026-Winner-Certificate.pdf) · [Immutable release v1.0.0-hackathon](https://github.com/kcasko/bytegeist-os-2000/releases/tag/v1.0.0-hackathon) · [Original competition edition](https://main.d17okimdsll7tw.amplifyapp.com/)
+**Winner, AWS Student Builder Challenge 2026** (one of five winners from 1,522 participants). [Official results](https://builder.aws.com/build/hackathons/3bff5627-ef21-3bfc-acfc-fce21d39a4f6/aws-student-builder-challenge-build-your-tech-superpower?tab=winners) · [Winner certificate](https://github.com/kcasko/bytegeist-os-2000/releases/download/v1.0.0-hackathon/AWS-Student-Builder-2026-Winner-Certificate.pdf) · [Immutable release v1.0.0-hackathon](https://github.com/kcasko/bytegeist-os-2000/releases/tag/v1.0.0-hackathon) · [Original competition edition](https://main.d17okimdsll7tw.amplifyapp.com/)
 
 ## Editions
 
@@ -11,7 +11,7 @@ An original Windows 98/2000-inspired technical portfolio with WebTV Memories, an
 | Competition (frozen) | https://main.d17okimdsll7tw.amplifyapp.com/ | tag `v1.0.0-hackathon` (`4ce0aba`), branches `archive/aws-student-builder-2026-*` | AWS Amplify app `d17okimdsll7tw`, us-east-1, manual deployment, no Git connection |
 | Production | https://casko.dev/ | `main` | Self-hosted: Docker, Nginx, Gitea, Woodpecker CI/CD |
 
-Originally developed and deployed on AWS Amplify for the AWS Student Builder Challenge 2026, where it earned fifth place. The production edition is self-hosted using Docker, Nginx, Gitea, and Woodpecker CI/CD. The production edition adds recruiter shortcuts (Welcome bar, taskbar Recruiter view, skip link), an AWS Award window, the infrastructure project, and search/social metadata. See [docs/PRODUCTION.md](docs/PRODUCTION.md).
+Originally developed and deployed on AWS Amplify for the AWS Student Builder Challenge 2026, where it was selected as one of five winners. The production edition is self-hosted using Docker, Nginx, Gitea, and Woodpecker CI/CD. The production edition adds recruiter shortcuts (Welcome bar, taskbar Recruiter view, skip link), an AWS Award window, the infrastructure project, and search/social metadata. See [docs/PRODUCTION.md](docs/PRODUCTION.md).
 
 Pushing to `main` does **not** deploy anything. casko.dev deploys the exact commit pinned in `bytegeist.lock` of the `keith-portfolio` deployment repository, and the competition Amplify app has no Git connection.
 ## Run locally
