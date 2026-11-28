@@ -141,3 +141,27 @@ wiki subdomains respond; Proton Mail MX/SPF records unchanged.
 Rollback rehearsal: a webroot backup was restored with the runbook commands into
 a scratch directory, compared with `diff -r` (identical), and served by a
 throwaway container with the production nginx config (200s).
+
+## Release 2 verification (2026-11-28): AWS projects, hackathon record, housekeeping
+
+Pinned ByteGeist commit `dd61d2d`; keith-portfolio `39dd326`, then `12935b8` (Markdown publishing narrowed, identical site output).
+
+| Check | Result |
+|---|---|
+| `npm run check` local | 44/44 unit tests, build OK |
+| Browser suite, local production preview | 176 passed, 4 skipped |
+| GitHub Actions run 46122229209 (Linux) | success: 176 passed, 4 skipped |
+| Woodpecker build step rehearsed verbatim on the host | 44/44, 113 files assembled |
+| Prune rehearsed on a copy of production | removed `README.md`, `index.old.html`, two old bundles; copy then matched the build exactly |
+| Link crawl, staging and production | 13 pages, 44 internal, 33 external, 110 anchors OK; LinkedIn returns 999 to bots |
+| axe (WCAG 2.1 AA), 10 static pages at 1366 and 390 px | 0 violations after two fixes |
+| Browser suite against **https://casko.dev** | 176 passed, 4 skipped |
+| Certificate renewal | daily `casko-cert-renew.timer` succeeds; `certbot renew --dry-run` succeeded; cert valid to 2026-12-31 |
+
+Project facts were re-verified in fresh clones and read-only AWS calls: Storm Signal 101/101,
+Chain of Custody 381 (422 claimed with DynamoDB Local, not run), AccessPath 98/98, FreshTrack
+offline checks 65+5+32, Support Lab Buddy 23/23, Evil Genius 9/9 Python and 126/127 Node
+(one stale narration-contract test fails in that repository).
+
+Not done: no physical-device testing and no real screen-reader session (accessibility tree
+and axe only). Excluded: Benefits Navigator (live stack, no source or write-up found).
