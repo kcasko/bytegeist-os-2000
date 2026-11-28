@@ -11,6 +11,9 @@ it('puts recruiter essentials on the Welcome window without exploring the deskto
   expect(within(bar).getByRole('link', { name: 'Email keith@casko.dev' })).toHaveAttribute('href', 'mailto:keith@casko.dev')
   expect(within(bar).getByRole('link', { name: /LinkedIn/ })).toHaveAttribute('href', 'https://www.linkedin.com/in/keith-casko/')
   expect(within(bar).getByRole('link', { name: /GitHub/ })).toHaveAttribute('href', 'https://github.com/kcasko')
+  // All five winners received the same award; never imply a rank.
+  expect(bar.querySelector('.award-ribbon-mark')).toHaveTextContent('WINNER')
+  expect(within(bar).queryByText(/top 5|5th|fifth/i)).toBeNull()
 })
 
 it('keeps the recruiter view one click away from anywhere on the desktop', () => {
