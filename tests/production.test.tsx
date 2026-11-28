@@ -59,3 +59,28 @@ it('lists the verified Storm Signal and Chain of Custody projects with honest li
   expect(within(projects).getByRole('link', { name: 'Read the write-up ↗' })).toHaveAttribute('href', expect.stringContaining('builder.aws.com/project/'))
   expect(within(projects).getByText(/model refused before reaching the backend/)).toBeInTheDocument()
 })
+
+it('groups featured projects ahead of smaller AWS builds and names each competition honestly', async () => {
+  const user = userEvent.setup()
+  render(<App />)
+  await user.dblClick(within(screen.getByRole('navigation', { name: 'Desktop applications' })).getByRole('button', { name: 'My Projects' }))
+  const projects = screen.getByRole('dialog', { name: 'My Projects', exact: true })
+  const headings = within(projects).getAllByRole('heading').map(h => h.textContent)
+  expect(headings.indexOf('Featured projects')).toBeLessThan(headings.indexOf('ByteGeist Support Lab'))
+  expect(headings.indexOf('Windows Server Homelab')).toBeLessThan(headings.indexOf('More AWS builds'))
+  for (const name of ['AccessPath', 'FreshTrack', 'Evil Genius']) expect(headings.indexOf(name)).toBeGreaterThan(headings.indexOf('More AWS builds'))
+  expect(within(projects).getByText(/126 of 127 Node tests/)).toBeInTheDocument()
+  expect(within(projects).queryByText(/winner/i)).toBeNull()
+})
+
+it('lists every AWS Builder Center entry with exactly one win', async () => {
+  const user = userEvent.setup()
+  render(<App />)
+  await user.click(screen.getByRole('button', { name: /Winner · AWS Student Builder Challenge 2026/ }))
+  const win = screen.getByRole('dialog', { name: 'AWS Award', exact: true })
+  const entries = within(win).getAllByRole('listitem').filter(li => li.closest('.hackathon-list'))
+  expect(entries).toHaveLength(8)
+  expect(entries.filter(li => /Winner/.test(li.textContent ?? ''))).toHaveLength(1)
+  expect(within(win).getByRole('link', { name: /AWS Builder Center profile/ })).toHaveAttribute('href', 'https://builder.aws.com/community/@kcasko')
+  expect(within(win).getByRole('link', { name: /AWS Certified Cloud Practitioner/ })).toHaveAttribute('href', expect.stringContaining('credly.com'))
+})
