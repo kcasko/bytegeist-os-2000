@@ -4,8 +4,9 @@ import { Icon } from '../system/Icon'
 import type { AppId, Bounds } from '../windows/windowReducer'
 import { ContextMenu } from './ContextMenu'
 type Position = { x: number; y: number }
+const desktopShortcuts: AppId[] = ['welcome', 'award', 'projects', 'about', 'skills', 'bytewire', 'downloads', 'memories']
 export function DesktopIcons({ open, bounds }: { open: (id: AppId) => void; bounds: () => Bounds }) {
-  const shortcuts = apps.filter((app, index) => index < 6 || app.id === 'memories')
+  const shortcuts = apps.filter(app => desktopShortcuts.includes(app.id))
   const [selected, setSelected] = useState<AppId | null>(null)
   const [positions, setPositions] = useState<Partial<Record<AppId, Position>>>({})
   const [menu, setMenu] = useState<{ id: AppId; x: number; y: number } | null>(null)

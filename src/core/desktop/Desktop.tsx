@@ -18,6 +18,7 @@ import { StartMenu } from './StartMenu'
 import { Taskbar } from './Taskbar'
 import '../../styles/desktop.css'
 import { InfectionEffects } from '../../game/effects/InfectionEffects'
+import { links } from '../../content/portfolio'
 
 export function Desktop() {
   const incident = useIncident()
@@ -123,6 +124,7 @@ export function Desktop() {
       if (!(event.target as Element).closest('#start-menu, .start-button')) setStartOpen(false)
       if (!(event.target as Element).closest('.calendar-popup, .tray-clock')) setCalendarOpen(false)
     }}>
+    <a className="skip-link" href={links.recruiter}>Skip the desktop: open the recruiter-friendly portfolio</a>
     <div className="wallpaper" aria-hidden="true"><div className="wallpaper-symbol">{incident.state.processRunning ? '!' : 'bg'}</div><div className="wallpaper-name">{incident.state.processRunning ? 'songhelper.exe' : 'ByteGeist'}<span>OS 2000</span></div><p>{incident.state.processRunning ? 'YOUR MP3 CAME WITH ROOMMATES' : 'PROFESSIONAL EDITION'}</p><div className="wallpaper-rule" />{incident.state.processRunning && <span className="hijack-label">FICTIONAL DESKTOP HIJACK<br />PROCESS ACTIVE / STARTUP INSTALLED</span>}</div>
     <DesktopIcons key={arrange} open={open} bounds={bounds} />
     {incident.state.enabled && <aside className="simulation-bar" aria-label="Simulation controls"><strong>FICTIONAL SIMULATION / {incident.state.stage.toUpperCase()}</strong><button onClick={() => open('taskmanager')}>Recovery tools</button><button onClick={() => decide({ title: 'Reset incident?', message: 'This clears downloads, recovery progress, and the incident report.', choices: [{ label: 'Reset', action: () => clearSimulation(false) }] })}>Reset incident</button><button onClick={() => clearSimulation(true)}>Exit entire simulation</button></aside>}

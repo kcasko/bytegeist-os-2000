@@ -42,6 +42,8 @@ test('Start supports keyboard navigation, Escape and outside dismissal', async (
   const start = page.getByRole('button', { name: 'Start', exact: true })
   await start.focus()
   await page.keyboard.press('Enter')
+  // Start order: Welcome, AWS Award, My Projects (the award was added for the production edition).
+  await page.keyboard.press('ArrowDown')
   await page.keyboard.press('ArrowDown')
   await page.keyboard.press('Enter')
   await expect(page.getByRole('dialog', { name: 'My Projects' })).toBeVisible()

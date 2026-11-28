@@ -1,7 +1,19 @@
 # ByteGeist OS 2000
 
-An original Windows 98/2000-inspired technical portfolio with WebTV Memories, an interactive personal fun fact, plus a fictional file-sharing client and a playable cybersecurity recovery scenario. Version 0.1.0 local release candidate, October 29, 2026.
+An original Windows 98/2000-inspired technical portfolio with WebTV Memories, an interactive personal fun fact, plus a fictional file-sharing client and a playable cybersecurity recovery scenario.
 
+**5th place, AWS Student Builder Challenge 2026.** [Winner certificate](https://github.com/kcasko/bytegeist-os-2000/releases/download/v1.0.0-hackathon/AWS-Student-Builder-2026-Winner-Certificate.pdf) · [Immutable release v1.0.0-hackathon](https://github.com/kcasko/bytegeist-os-2000/releases/tag/v1.0.0-hackathon) · [Original competition edition](https://main.d17okimdsll7tw.amplifyapp.com/)
+
+## Editions
+
+| Edition | URL | Source | Hosting |
+|---|---|---|---|
+| Competition (frozen) | https://main.d17okimdsll7tw.amplifyapp.com/ | tag `v1.0.0-hackathon` (`4ce0aba`), branches `archive/aws-student-builder-2026-*` | AWS Amplify app `d17okimdsll7tw`, us-east-1, manual deployment, no Git connection |
+| Production | https://casko.dev/ | `main` | Self-hosted: Docker, Nginx, Gitea, Woodpecker CI/CD |
+
+Originally developed and deployed on AWS Amplify for the AWS Student Builder Challenge 2026, where it earned fifth place. The production edition is self-hosted using Docker, Nginx, Gitea, and Woodpecker CI/CD. The production edition adds recruiter shortcuts (Welcome bar, taskbar Recruiter view, skip link), an AWS Award window, the infrastructure project, and search/social metadata. See [docs/PRODUCTION.md](docs/PRODUCTION.md).
+
+Pushing to `main` does **not** deploy anything. casko.dev deploys the exact commit pinned in `bytegeist.lock` of the `keith-portfolio` deployment repository, and the competition Amplify app has no Git connection.
 ## Run locally
 
 Requires Node.js 22.12 or newer (verified with 22.23.2), npm and Git.
@@ -45,7 +57,7 @@ npx playwright install chromium firefox webkit
 npm run test:e2e
 ```
 
-`check` runs lint, strict application TypeScript checking, 29 unit/component tests and production build. The browser suite defines 34 scenarios across Chromium, Firefox and WebKit: 101 passed, one unsupported Firefox mobile-emulation test skipped. Automated accessibility samples cover desktop, Start, skills, client, infection and recovery report. Touch emulation and reduced motion are exercised. Physical devices and screen-reader sessions remain manual checks.
+`check` runs lint, strict application TypeScript checking, unit/component tests and the production build. The browser suite runs every scenario in Chromium, Firefox and WebKit; Firefox skips the mobile-emulation scenarios Playwright does not support. Current counts are recorded in docs/PRODUCTION.md. Automated accessibility samples cover desktop, Start, skills, client, infection and recovery report. Touch emulation and reduced motion are exercised. Physical devices and screen-reader sessions remain manual checks.
 
 To test the production bundle:
 
@@ -61,7 +73,7 @@ $env:BYTEGEIST_TEST_URL='http://127.0.0.1:4180'
 npm run test:e2e
 ```
 
-The full 101-check cross-browser suite passed against the local production preview. Remote Linux CI is configured but has not run.
+
 
 ## Structure
 
@@ -78,9 +90,9 @@ The full 101-check cross-browser suite passed against the local production previ
 
 ## Release status
 
-Live portfolio: https://main.d17okimdsll7tw.amplifyapp.com/ · Public source: https://github.com/kcasko/bytegeist-os-2000. Hosted as a separate static Amplify app in us-east-1. This release uses manual ZIP deployment, so GitHub pushes run quality checks but do not automatically redeploy the site. Both casko.dev and bytespace.casko.dev remain untouched. No challenge submission has been sent. See docs/LIVE_DEPLOYMENT.md for release details and docs/SUBMISSION_DRAFT.md for the unsubmitted write-up.
+The competition release is frozen at tag `v1.0.0-hackathon`. Production builds from `main` are deployed to casko.dev through the `keith-portfolio` Woodpecker pipeline; see docs/PRODUCTION.md. Historical competition release notes remain in docs/LIVE_DEPLOYMENT.md and the submission documents.
 
-Optional sound, storage across page refreshes and a terminal are deferred. The P0 portfolio and one complete incident scenario work locally.
+Optional sound, storage across page refreshes and a terminal are deferred.
 
 ## Desktop controls
 

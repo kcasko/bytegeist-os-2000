@@ -1,4 +1,4 @@
-export type AppId = 'welcome' | 'projects' | 'about' | 'skills' | 'bytewire' | 'downloads' | 'taskmanager' | 'startup' | 'defender' | 'events' | 'report' | 'infection' | 'run' | 'notepad' | 'display' | 'memories'
+export type AppId = 'welcome' | 'award' | 'projects' | 'about' | 'skills' | 'bytewire' | 'downloads' | 'taskmanager' | 'startup' | 'defender' | 'events' | 'report' | 'infection' | 'run' | 'notepad' | 'display' | 'memories'
 export type Bounds = { width: number; height: number }
 export type DesktopWindow = { id: AppId; x: number; y: number; width: number; height: number; preferredX?: number; preferredY?: number; preferredWidth?: number; preferredHeight?: number; order: number; minimized: boolean; maximized: boolean }
 export type WindowState = { windows: DesktopWindow[]; active: AppId | null }

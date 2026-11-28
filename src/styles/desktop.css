@@ -136,3 +136,29 @@ legend { color: #264c72; }
 .desktop-build { line-height:1.5; max-width:calc(100% - 24px); }
 @media(max-height:430px) { .desktop-build { display:none; } }
 .pixel-icon.icon-document { background:repeating-linear-gradient(to bottom,#fff 0,#fff 7px,#8da9bd 8px,#fff 9px); border:2px solid #657f91; width:28px; height:34px; margin:4px 8px; box-shadow:2px 2px #0003; }
+/* Production edition: recruiter shortcuts, award window and static fallback. */
+.hire-bar { display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; align-items: center; padding: 10px 12px; background: #fffbe6; border-bottom: 1px solid #a99a5a; }
+.hire-bar p { margin: 0; font-size: 12px; line-height: 1.45; }
+.hire-links { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 6px; }
+.hire-links a { display: inline-flex; align-items: center; min-height: 28px; padding: 3px 10px; background: var(--face); color: #101418; text-decoration: none; font-size: 12px; border: 1px solid; border-color: #fff #404040 #404040 #fff; box-shadow: inset -1px -1px #888; }
+.hire-links a:first-child { font-weight: bold; }
+.hire-links a:hover { background: #e6e4de; }
+.hire-links a:focus-visible { outline-offset: -5px; }
+.award-ribbon { grid-row: span 1; display: flex; align-items: center; gap: 9px; text-align: left; padding: 5px 10px 5px 6px; background: #f3e3a2; }
+.award-ribbon strong { display: block; font-size: 12px; color: #3c2a00; }
+.award-ribbon small { display: block; font-size: 11px; color: #4b4128; text-decoration: underline; text-underline-offset: 2px; }
+.award-ribbon-mark, .icon-award span { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #ffe680, #d7a516 70%); border: 2px solid #7a5800; color: #3c2a00; font: bold 11px Tahoma, sans-serif; flex-shrink: 0; }
+.icon-award::before, .icon-award::after { content: ''; position: absolute; top: 20px; width: 9px; height: 14px; background: #1f5ea8; border: 1px solid #0b2f5c; }
+.icon-award::before { left: 9px; transform: skew(12deg); }
+.icon-award::after { right: 9px; transform: skew(-12deg); }
+.icon-award span { position: absolute; left: 4px; top: 0; width: 26px; height: 26px; z-index: 1; font-size: 0; }
+.recruiter-link { display: inline-flex; align-items: center; height: 33px; padding: 2px 10px; white-space: nowrap; color: #101418; background: var(--face); text-decoration: none; font-weight: bold; border: 1px solid; border-color: #fff #404040 #404040 #fff; box-shadow: inset -1px -1px #888; }
+.recruiter-link:hover { background: #e6e4de; }
+.award-page h1 { font-size: 22px; }
+.certificate-link { display: block; margin: 14px 0; text-decoration: none; }
+.certificate-link img { display: block; width: 100%; max-width: 560px; height: auto; border: 2px solid; border-color: #808080 #fff #fff #808080; background: #fff; }
+.certificate-link span { display: inline-block; margin-top: 6px; text-decoration: underline; }
+.static-fallback { max-width: 760px; margin: 40px auto; padding: 24px; font: 18px/1.6 system-ui, sans-serif; color: #202426; background: #f7f7ef; }
+@media (max-width: 640px) { .hire-bar { grid-template-columns: 1fr; } .recruiter-link { padding: 2px 6px; font-size: 11px; } }
+.skip-link { position: absolute; left: 8px; top: -60px; z-index: 20000; padding: 8px 12px; background: #fffbe6; color: #101418; font-weight: bold; border: 2px solid #08285d; }
+.skip-link:focus { top: 8px; }

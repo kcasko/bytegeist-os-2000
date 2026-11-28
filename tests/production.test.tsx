@@ -1,0 +1,45 @@
+import { render, screen, within } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
+import { expect, it } from 'vitest'
+import App from '../src/App'
+
+it('puts recruiter essentials on the Welcome window without exploring the desktop', () => {
+  render(<App />)
+  const bar = within(screen.getByRole('dialog', { name: 'Welcome', exact: true })).getByRole('region', { name: 'For recruiters and hiring managers' })
+  expect(within(bar).getByRole('link', { name: 'Résumé (PDF)' })).toHaveAttribute('href', 'https://casko.dev/assets/resume/Keith_Casko_IT_Cloud_Resume.pdf')
+  expect(within(bar).getByRole('link', { name: 'Recruiter-friendly portfolio' })).toHaveAttribute('href', 'https://casko.dev/recruiter.html')
+  expect(within(bar).getByRole('link', { name: 'Email Keith' })).toHaveAttribute('href', 'mailto:keith@casko.dev')
+  expect(within(bar).getByRole('link', { name: /LinkedIn/ })).toHaveAttribute('href', 'https://www.linkedin.com/in/keith-casko/')
+  expect(within(bar).getByRole('link', { name: /GitHub/ })).toHaveAttribute('href', 'https://github.com/kcasko')
+})
+
+it('keeps the recruiter view one click away from anywhere on the desktop', () => {
+  render(<App />)
+  expect(screen.getByRole('link', { name: 'Skip the desktop: open the recruiter-friendly portfolio' })).toHaveAttribute('href', 'https://casko.dev/recruiter.html')
+  expect(within(screen.getByRole('contentinfo', { name: 'Desktop taskbar' })).getByRole('link', { name: 'Recruiter view' })).toHaveAttribute('href', 'https://casko.dev/recruiter.html')
+})
+
+it('shows the AWS award with certificate, immutable release, competition edition and accurate hosting history', async () => {
+  const user = userEvent.setup()
+  render(<App />)
+  await user.click(screen.getByRole('button', { name: /5th place · AWS Student Builder Challenge 2026/ }))
+  const win = screen.getByRole('dialog', { name: 'AWS Award', exact: true })
+  expect(within(win).getByRole('heading', { level: 1 })).toHaveTextContent('5th place. AWS Student Builder Challenge 2026.')
+  expect(within(win).getByRole('img', { name: /Hackathon Winner, AWS Student Builder Challenge 2026/ })).toHaveAttribute('src', '/awards/aws-student-builder-2026-winner-certificate.webp')
+  expect(within(win).getByRole('link', { name: 'Certificate PDF ↗' })).toHaveAttribute('href', '/awards/aws-student-builder-2026-winner-certificate.pdf')
+  expect(within(win).getByRole('link', { name: /Immutable release v1.0.0-hackathon/ })).toHaveAttribute('href', 'https://github.com/kcasko/bytegeist-os-2000/releases/tag/v1.0.0-hackathon')
+  expect(within(win).getByRole('link', { name: /Original competition edition on AWS/ })).toHaveAttribute('href', 'https://main.d17okimdsll7tw.amplifyapp.com/')
+  expect(within(win).getByText(/Originally developed and deployed on AWS Amplify .* self-hosted using Docker, Nginx, Gitea, and Woodpecker CI\/CD\./)).toBeInTheDocument()
+})
+
+it('opens the award from its desktop shortcut and lists the infrastructure project', async () => {
+  const user = userEvent.setup()
+  render(<App />)
+  const desktop = screen.getByRole('navigation', { name: 'Desktop applications' })
+  await user.dblClick(within(desktop).getByRole('button', { name: 'AWS Award' }))
+  expect(screen.getByRole('dialog', { name: 'AWS Award', exact: true })).toBeVisible()
+  await user.dblClick(within(desktop).getByRole('button', { name: 'My Projects' }))
+  const projects = screen.getByRole('dialog', { name: 'My Projects', exact: true })
+  expect(within(projects).getByRole('heading', { name: 'ByteGeist Infrastructure Lab' })).toBeInTheDocument()
+  expect(within(projects).getByText(/personal lab, not an employer production environment/)).toBeInTheDocument()
+})
