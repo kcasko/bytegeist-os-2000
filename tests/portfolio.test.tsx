@@ -15,6 +15,7 @@ it('makes education, credentials and contact directly available', async () => {
   render(<App />)
   await user.dblClick(within(screen.getByRole('navigation', { name: 'Desktop applications' })).getByRole('button', { name: 'Skills · System Properties' }))
   expect(screen.getByRole('link', { name: /AWS Certified Cloud Practitioner/ })).toHaveAttribute('href', expect.stringContaining('credly.com'))
+  expect(screen.getByRole('link', { name: /CompTIA Project\+/ })).toHaveAttribute('href', expect.stringContaining('7ae8f8cb-9a50-4a50-83c8-c97d47f182ce'))
   expect(screen.getByRole('link', { name: /Google IT Support/ })).toBeVisible()
 })
 

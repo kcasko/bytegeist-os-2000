@@ -13,6 +13,7 @@ export const projects = [
 export const skills = ['React & TypeScript', 'HTML & CSS', 'Git', 'Windows Server', 'Active Directory', 'PowerShell', 'Linux Administration', 'Docker', 'AWS', 'Network Troubleshooting']
 export const credentials = [
   { name: 'AWS Certified Cloud Practitioner', url: 'https://www.credly.com/badges/c4e4c5b4-0645-47b4-89fc-4624a8db3aa9/public_url' },
+  { name: 'CompTIA Project+', url: 'https://www.credly.com/badges/7ae8f8cb-9a50-4a50-83c8-c97d47f182ce/public_url' },
   { name: 'Google IT Support Professional Certificate', url: 'https://www.credly.com/badges/be8c0167-dc6c-403f-a498-ba4320a8fc6d/public_url' },
   { name: 'WGU Certificate: Front-End Developer', url: 'https://badges.parchment.com/public/assertions/J6-al6URSYq8tsitUvT0Dw' },
 ] as const
